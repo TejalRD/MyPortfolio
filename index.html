@@ -420,6 +420,7 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:.9rem;text-align:cen
 .bars span{width:26px;border-radius:6px 6px 2px 2px;background:linear-gradient(var(--butter-ink) 0 var(--neg),color-mix(in srgb,var(--butter-ink) 40%,var(--card)) var(--neg));height:var(--h);transform-origin:bottom;transition:transform .4s}
 .proj:hover .bars span{transform:scaleY(1.08)}
 /* featured game */
+.game.off{margin:22px 0 0}
 .game{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line);margin-bottom:22px}
 .meadow{position:relative;min-height:250px;background:linear-gradient(#1B1F3B,#2B2F5C 60%,#35406A);overflow:hidden}
 .meadow svg{position:absolute;inset:0;width:100%;height:100%}
@@ -681,32 +682,6 @@ dialog.gdlg iframe{width:100%;height:100%;border:0;display:block}
 <section class="block tint-sky" id="projects">
   <div class="wrap">
     <div class="head"><p class="hand">things I've shipped</p><h2>Projects</h2></div>
-    <article class="game">
-      <div class="meadow" aria-hidden="true">
-        <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
-          <circle cx="330" cy="50" r="22" fill="#FFF6D5"/>
-          <path d="M0 210 C 80 180, 160 200, 230 188 S 340 170, 400 186 V260 H0Z" fill="#26324F"/>
-          <path d="M0 232 C 90 214, 170 236, 260 220 S 360 214, 400 224 V260 H0Z" fill="#1E2840"/>
-          <circle class="fly" style="--t:-0s" cx="60" cy="90" r="3"/><circle class="fly" style="--t:-1.4s" cx="130" cy="60" r="2.5"/><circle class="fly" style="--t:-2.2s" cx="210" cy="110" r="3"/><circle class="fly" style="--t:-0.7s" cx="290" cy="70" r="2.2"/><circle class="fly" style="--t:-3.1s" cx="350" cy="120" r="3"/><circle class="fly" style="--t:-1.9s" cx="100" cy="150" r="2.4"/><circle class="fly" style="--t:-0.3s" cx="250" cy="160" r="2.8"/><circle class="fly" style="--t:-2.7s" cx="330" cy="40" r="2"/><circle class="fly" style="--t:-1.1s" cx="175" cy="35" r="2"/><circle class="fly" style="--t:-2.4s" cx="40" cy="40" r="1.8"/>
-        </svg>
-      </div>
-      <div class="game-text">
-        <span class="kind">Web game · Everyday wellbeing</span>
-        <h3>Spot the Yellow</h3>
-        <p>A tiny daily game for noticing the good in your own day. Every point you earn becomes a firefly in a moonlit meadow.</p>
-        <div class="moves"><span>+1 spotted yellow</span><span>+2 caught one</span><span>+3 what if → what now</span></div>
-        <p class="stack">HTML · CSS · JavaScript · inline SVG</p>
-        <div class="game-cta">
-          <button class="btn play" type="button" id="playBtn">Play it here ✦</button>
-          <a class="btn" href="https://github.com/TejalRD/Spot-the-Yellow" target="_blank" rel="noopener">View code ↗</a>
-        </div>
-      </div>
-    </article>
-    <dialog class="gdlg" id="gameDlg" aria-label="Spot the Yellow">
-      <button class="gclose" type="button" id="gameClose" aria-label="Close game">✕</button>
-      <a class="gnew" href="play/spot-the-yellow/" target="_blank" rel="noopener">Open full screen ↗</a>
-      <iframe title="Spot the Yellow game" data-src="play/spot-the-yellow/"></iframe>
-    </dialog>
     <div class="projects">
       <article class="proj">
         <div class="pv" aria-hidden="true"><div class="win"><div class="bar"><i></i><i></i><i></i></div><div class="mono">SYN → 10.0.0.4:443</div><div class="mono">SYN → 10.0.0.4:443</div><div class="mono"><span class="bad">RST</span> ← 10.0.0.4:443</div></div><div class="bubble">The server reset the handshake: nothing is listening on port 443.</div></div>
@@ -858,6 +833,31 @@ dialog.gdlg iframe{width:100%;height:100%;border:0;display:block}
         <a class="btn" href="https://medium.com/@dagatejal" target="_blank" rel="noopener">Medium</a>
       </div>
     </div>
+    <article class="game off">
+      <div class="meadow" aria-hidden="true">
+        <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+          <circle cx="330" cy="50" r="22" fill="#FFF6D5"/>
+          <path d="M0 210 C 80 180, 160 200, 230 188 S 340 170, 400 186 V260 H0Z" fill="#26324F"/>
+          <path d="M0 232 C 90 214, 170 236, 260 220 S 360 214, 400 224 V260 H0Z" fill="#1E2840"/>
+          <circle class="fly" style="--t:-0s" cx="60" cy="90" r="3"/><circle class="fly" style="--t:-1.4s" cx="130" cy="60" r="2.5"/><circle class="fly" style="--t:-2.2s" cx="210" cy="110" r="3"/><circle class="fly" style="--t:-0.7s" cx="290" cy="70" r="2.2"/><circle class="fly" style="--t:-3.1s" cx="350" cy="120" r="3"/><circle class="fly" style="--t:-1.9s" cx="100" cy="150" r="2.4"/><circle class="fly" style="--t:-0.3s" cx="250" cy="160" r="2.8"/><circle class="fly" style="--t:-2.7s" cx="330" cy="40" r="2"/><circle class="fly" style="--t:-1.1s" cx="175" cy="35" r="2"/><circle class="fly" style="--t:-2.4s" cx="40" cy="40" r="1.8"/>
+        </svg>
+      </div>
+      <div class="game-text">
+        <span class="kind">A small daily practice</span>
+        <h3>Spot the Yellow</h3>
+        <p>After writing <em>Debugging the Pessimism Loop</em> on Medium, about the habit of comparing and looping on "what if", I made this little game with AI to practise what the piece was about: noticing the good in my own day. Every point lights a firefly in a moonlit meadow.</p>
+        <div class="moves"><span>+1 spotted yellow</span><span>+2 caught one</span><span>+3 what if → what now</span></div>
+        <div class="game-cta">
+          <button class="btn play" type="button" id="playBtn">Play it here ✦</button>
+          <a class="btn" href="https://medium.com/@dagatejal" target="_blank" rel="noopener">Read it on Medium ↗</a>
+        </div>
+      </div>
+    </article>
+    <dialog class="gdlg" id="gameDlg" aria-label="Spot the Yellow">
+      <button class="gclose" type="button" id="gameClose" aria-label="Close game">✕</button>
+      <a class="gnew" href="play/spot-the-yellow/" target="_blank" rel="noopener">Open full screen ↗</a>
+      <iframe title="Spot the Yellow game" data-src="play/spot-the-yellow/"></iframe>
+    </dialog>
   </div>
 </section>
 
