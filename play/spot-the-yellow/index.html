@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spot the Yellow</title>
+<meta name="claude:search" content="A small daily habit game for noticing good things in your own life. Each yellow spot, caught comparison or what-if turned into a next step becomes a glowing firefly in a dusk meadow. Shows today's score with a goal ring, a forgiving streak, this week versus last week, and a weekly check-in. Like a gratitude journal or habit tracker played as a cosy game.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cosy, playful, private: a pocket game at dusk, not a wellness lecture
+   IDEA: a blue evening meadow where only the yellow lights get counted
+   PICTURE: layered hills under a deep sky, fireflies gathering as you play, goal ring glowing
+   COLOUR and TYPE: dusk cobalt ground, firefly yellow, moon-white ink; Fredoka + Inter
+   LAYOUT: meadow on top, three moves as cards, log and week side by side, check-in last */
+:root{color-scheme:dark;--bg:#0f1f5c;--deep:#0a1645;--panel:#18307c;--panel2:#1f3b92;--line:#2e4aa8;--ink:#f4f6ff;--mute:#b4c1ee;--sun:#ffd23f;--sun2:#ffae00;--glow:rgba(255,214,70,.6)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#21409e 0%,transparent 70%),var(--bg);background-color:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.num{font-family:Fredoka,Inter,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+.wrap{max-width:920px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px) 48px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.mute{color:var(--mute)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(80,115,220,.45),0 10px 30px -12px rgba(0,0,20,.6)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="wrap">
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:6px 16px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:clamp(34px,6.5vw,52px);font-weight:700;letter-spacing:-.01em;text-shadow:0 2px 24px rgba(255,210,63,.25)}
+.sub{margin:6px 0 0;font-size:15px}
+.field{position:relative;height:clamp(260px,42vw,360px);border-radius:28px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(90,125,230,.5),0 24px 60px -24px rgba(0,0,30,.9);isolation:isolate}
+.field>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.fly{position:absolute;transform:translate(-50%,-50%);animation:drift var(--d,7s) ease-in-out var(--dl,0s) infinite alternate}
+.fly i{display:block;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 45% 40%,#fffdf0 0%,#ffeb85 40%,var(--sun) 80%);box-shadow:0 0 6px 3px rgba(255,232,120,1),0 0 18px 8px rgba(255,210,60,.6),0 0 40px 16px rgba(255,190,40,.25);animation:twinkle var(--t,3s) ease-in-out var(--dl,0s) infinite}
+.fly.new i{animation:pop .6s cubic-bezier(.2,1.7,.4,1),twinkle var(--t,3s) ease-in-out .6s infinite}
+.fly.new::after{content:"";position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);border-radius:50%;border:2px solid var(--sun);transform:translate(-50%,-50%);animation:ring .9s ease-out forwards;pointer-events:none}
+@keyframes drift{from{translate:0 0}to{translate:var(--dx,10px) var(--dy,-12px)}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.7}}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes ring{from{opacity:.9;width:var(--s);height:var(--s)}to{opacity:0;width:60px;height:60px}}
+.empty{position:absolute;left:24px;top:22px;right:150px;max-width:23em;margin:0;color:#d5ddff;font-size:15px;text-shadow:0 1px 8px rgba(0,0,30,.6)}
+.goal{position:absolute;right:18px;top:18px;width:124px;height:124px;border-radius:50%;background:rgba(10,20,70,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.goal svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.goal .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.goal .num{font-size:44px;color:var(--sun);text-shadow:0 0 18px rgba(255,210,63,.5)}
+.goal small{font-size:13px;color:#d5ddff;line-height:1.2}
+#arc{transition:stroke-dashoffset .6s cubic-bezier(.3,1.3,.5,1)}
+.legend{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:13px;margin-top:12px}
+.legend i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff3a8;box-shadow:0 0 4px 1px rgba(255,226,110,.9),0 0 10px 3px rgba(255,205,60,.4);vertical-align:1px;margin-right:9px}
+.legend i.c{width:8px;height:8px;vertical-align:0}
+.legend i.n{width:10px;height:10px;vertical-align:-1px}
+@media(max-width:520px){.goal{width:100px;height:100px;right:12px;top:12px}.goal .num{font-size:34px}.empty{right:120px;left:18px;font-size:14px}}
+</style>
+<header class="top"><div><h1>Spot the Yellow</h1><p class="sub mute">Catch the good lights. Let the rest drift by.</p></div><div class="mute" id="today"></div></header>
+<div class="field" id="field" role="img" aria-label="Today's meadow of fireflies">
+  <svg viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1648"/><stop offset=".55" stop-color="#1d3a9a"/><stop offset="1" stop-color="#3a5cc4"/></linearGradient>
+      <radialGradient id="moonglow"><stop offset="0" stop-color="#fff6cf" stop-opacity=".5"/><stop offset="1" stop-color="#fff6cf" stop-opacity="0"/></radialGradient>
+      <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4bb0"/><stop offset="1" stop-color="#1a2f80"/></linearGradient>
+      <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a3088"/><stop offset="1" stop-color="#102160"/></linearGradient>
+      <linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1f5e"/><stop offset="1" stop-color="#081340"/></linearGradient>
+      <path id="blade" d="M0 0 C2 -10 3 -20 7 -30 C6 -18 6 -8 5 0 Z"/>
+    </defs>
+    <rect width="800" height="360" fill="url(#sky)"/>
+    <g fill="#e9eeff" id="stars"></g>
+    <circle cx="270" cy="80" r="70" fill="url(#moonglow)"/>
+    <circle cx="270" cy="80" r="26" fill="#fff4cc"/>
+    <circle cx="281" cy="73" r="24" fill="#1a3590" opacity=".55"/>
+    <path d="M0 230 C110 190 210 205 300 220 C400 236 470 180 590 186 C690 191 750 215 800 210 L800 360 L0 360 Z" fill="url(#h1)" opacity=".85"/>
+    <path d="M0 268 C120 240 230 262 340 258 C470 252 520 230 640 240 C720 246 770 262 800 258 L800 360 L0 360 Z" fill="url(#h2)"/>
+    <path d="M0 312 C140 292 260 306 400 300 C540 294 640 288 800 304 L800 360 L0 360 Z" fill="url(#h3)"/>
+    <g fill="#1c3286" id="grass"></g>
+  </svg>
+  <p class="empty" id="empty">The meadow is dark for now. Every good thing you notice and every comparison you catch lights a firefly.</p>
+  <div class="goal" aria-live="polite">
+    <svg viewBox="0 0 124 124" aria-hidden="true"><circle cx="62" cy="62" r="54" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="8"/><circle id="arc" cx="62" cy="62" r="54" fill="none" stroke="var(--sun)" stroke-width="8" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3" style="filter:drop-shadow(0 0 6px rgba(255,210,63,.7))"/></svg>
+    <div class="in"><div class="num" id="score">0</div><small id="togo">6 to today's goal</small></div>
+  </div>
+</div>
+<div class="legend mute"><span><i></i>Spotted +1</span><span><i class="c"></i>Caught one +2</span><span><i class="n"></i>What now +3</span></div>
+
+<style>
+.moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.mv{display:flex;gap:12px;align-items:flex-start;text-align:left;color:var(--ink);padding:16px;transition:transform .15s,background .2s,box-shadow .2s}
+.mv:hover{transform:translateY(-2px)}
+.mv svg{flex:none;width:38px;height:38px}
+.mv b{display:block;font-family:Fredoka,Inter,sans-serif;font-weight:600;font-size:19px;line-height:1.2}
+.mv span{font-size:13px;color:var(--mute)}
+.mv[aria-pressed=true]{background:linear-gradient(180deg,#ffe066,var(--sun) 55%,#ffc21a);color:#241c00;box-shadow:0 0 0 1px #ffe68a,0 12px 32px -10px rgba(255,200,40,.65)}
+.mv[aria-pressed=true] span{color:#5a4600}
+.comp{margin-top:12px;padding:18px}
+.comp label{display:block;font-weight:600;margin-bottom:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row input{flex:1 1 220px;font:16px Inter,sans-serif;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(8,18,60,.7);color:var(--ink);min-height:48px}
+.row input::placeholder,textarea::placeholder{color:#8696d0}
+.row input::placeholder{transition:opacity .4s}
+.row input.fade::placeholder{opacity:0}
+.add{background:linear-gradient(180deg,#ffe066,var(--sun2));color:#241c00;font-weight:600;font-size:17px;padding:0 30px;min-height:48px;box-shadow:0 8px 24px -8px rgba(255,190,30,.7);transition:transform .12s}
+.add:active{transform:scale(.96)}
+.hint{font-size:13px;margin:10px 0 0}
+.hint.warn{color:var(--sun)}
+@media(max-width:640px){.moves{grid-template-columns:1fr}.mv{align-items:center}}
+</style>
+<section aria-label="Log a move">
+  <div class="moves" role="group" aria-label="Choose a move">
+    <button type="button" class="mv card" data-k="s" aria-pressed="true"><svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="17" fill="#0d1a52" opacity=".35"/><circle cx="19" cy="19" r="7" fill="#ffd23f"/><g stroke="#ffd23f" stroke-width="2.4" stroke-linecap="round"><path d="M19 5v4M19 29v4M5 19h4M29 19h4M9.1 9.1l2.8 2.8M26.1 26.1l2.8 2.8M9.1 28.9l2.8-2.8M26.1 11.9l2.8-2.8"/></g></svg><span><b>Spotted yellow</b>A good thing in my own life · +1</span></button>
+    <button type="button" class="mv card" data-k="c" aria-pressed="false"><svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="17" fill="#0d1a52" opacity=".35"/><path d="M5 19c4-7 9-10 14-10s10 3 14 10c-4 7-9 10-14 10S9 26 5 19z" fill="none" stroke="#ffd23f" stroke-width="2.4" stroke-linejoin="round"/><circle cx="19" cy="19" r="5" fill="#ffd23f"/></svg><span><b>Caught one</b>Noticed a comparison or a what-if · +2</span></button>
+    <button type="button" class="mv card" data-k="n" aria-pressed="false"><svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="17" fill="#0d1a52" opacity=".35"/><path d="M8 25c5-1 9-5 11-11" fill="none" stroke="#ffd23f" stroke-width="2.4" stroke-linecap="round"/><path d="M14 13l5 1 1-5" fill="none" stroke="#ffd23f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 22l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#ffd23f"/></svg><span><b>What if → what now</b>Turned a loop into one step · +3</span></button>
+  </div>
+  <form class="comp card" id="comp" novalidate>
+    <label for="note" id="lab">What did you spot?</label>
+    <div class="row"><input id="note" autocomplete="off" maxlength="200"><button class="add" id="add">Add</button></div>
+    <p class="hint mute" id="hint"></p>
+  </form>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;margin-top:30px;align-items:start}
+.grid>section{padding:20px}
+h2{font-size:24px;margin-bottom:14px}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(80,115,220,.35)}
+.log li:last-child{border-bottom:0}
+.log .pt{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,210,63,.14);color:var(--sun);font-family:Fredoka,Inter,sans-serif;font-weight:600;box-shadow:inset 0 0 0 1px rgba(255,210,63,.35)}
+.log .tx{flex:1;overflow-wrap:anywhere}
+.log .tx small{display:block;color:var(--mute);font-size:13px}
+.x{flex:none;background:none;color:var(--mute);width:44px;font-size:22px;line-height:1;border-radius:50%}
+.x:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.none{color:var(--mute);margin:0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.stat{background:rgba(8,18,60,.45);border-radius:16px;padding:14px;box-shadow:inset 0 0 0 1px rgba(80,115,220,.4)}
+.stat .num{font-size:36px;color:var(--sun)}
+.stat div:last-child{font-size:13px;color:var(--mute);line-height:1.35;margin-top:4px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:136px}
+.bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;font-size:13px;color:var(--mute);height:100%}
+.bar i{display:block;width:100%;max-width:30px;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,#ffe066,var(--sun2));transition:height .5s cubic-bezier(.3,1.3,.5,1)}
+.bar i.z{background:rgba(80,115,220,.35)}
+.bar.on i{box-shadow:0 0 16px var(--glow)}
+.bar.on b{color:var(--ink)}
+.bar b{font-weight:600}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style>
+<div class="grid">
+  <section class="card" aria-labelledby="h-log"><h2 id="h-log">Today's lights</h2><ul class="log" id="log"></ul><p class="none" id="none">Nothing yet. Start with one small yellow thing.</p></section>
+  <section class="card" aria-labelledby="h-wk">
+    <h2 id="h-wk">This week</h2>
+    <div class="stats">
+      <div class="stat"><div class="num" id="wk">0</div><div id="vs">points this week</div></div>
+      <div class="stat"><div class="num" id="streak">0</div><div>day streak · one missed day pauses it, two end it</div></div>
+    </div>
+    <div class="week" id="week" aria-label="Points per day this week"></div>
+  </section>
+</div>
+
+<style>
+.check{margin-top:20px;padding:22px}
+.check p{margin:0 0 12px}
+textarea{width:100%;font:16px/1.5 Inter,sans-serif;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(8,18,60,.7);color:var(--ink);min-height:100px;resize:vertical}
+.save{margin-top:12px;background:linear-gradient(180deg,#ffe066,var(--sun2));color:#241c00;font-weight:600;padding:0 24px}
+.saved{margin-left:12px;font-size:13px}
+details{margin-top:20px;padding:6px 20px 14px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;font-family:Fredoka,Inter,sans-serif;font-size:19px}
+details ol{margin:4px 0 0;padding-left:1.3em}
+details li{margin-bottom:8px}
+.why{margin:4px 0 14px;padding:12px 14px;border-radius:14px;background:rgba(255,210,63,.1);box-shadow:inset 0 0 0 1px rgba(255,210,63,.3)}
+.why b{color:var(--sun)}
+.foot{margin-top:24px;font-size:13px;text-align:center}
+</style>
+<section class="check card" aria-labelledby="h-ck">
+  <h2 id="h-ck">Sunday check-in</h2>
+  <p class="mute">Does your feed feel any different from last week? Did you catch comparisons faster? One line is plenty.</p>
+  <textarea id="refl" maxlength="1000" aria-labelledby="h-ck"></textarea>
+  <button type="button" class="save" id="saveRefl">Save check-in</button><span class="saved mute" id="savedMsg"></span>
+</section>
+
+<details class="card">
+  <summary>How to play</summary>
+  <p class="why"><b>Why this game exists:</b> your brain gets good at whatever you practise noticing. It's easy to fall into the habit of noticing what's missing, like what others have, what went wrong, or what could have been. This game is a small daily practice in the other direction: spotting the good in your own day and taking a moment to appreciate it.</p>
+  <ol>
+    <li><b>Spotted yellow (+1):</b> notice something good in your own life. Small things count, like a good coffee or a bug you fixed.</li>
+    <li><b>Caught one (+2):</b> when you notice yourself comparing or looping on "what if", log it. You don't have to stop the thought. Noticing it is the win.</li>
+    <li><b>What if → what now (+3):</b> turn a "what if" into one small step you can actually take. No step? Then it was a loop, so log it as Caught one.</li>
+  </ol>
+  <p class="mute">Six points lights up the day's goal ring. Only ever try to beat your own last week, never anyone else's.</p>
+</details>
+<p class="foot mute" id="status">Saved only on this device. Clearing browser data erases it.</p>
+</div>
+
+<script>
+{
+const PTS={s:1,c:2,n:3};
+const NAME={s:'Spotted yellow',c:'Caught one',n:'What now'};
+const GOAL=6;
+const MODES={
+  s:{lab:'What did you spot?',ph:'The coffee was really good this morning',hint:'Small things count. Leave it blank if you just want the point.',req:false},
+  c:{lab:'What caught you? (optional)',ph:'Saw a friend\'s vacation photos and felt behind',hint:'You don\'t have to stop the thought. Noticing it is the win.',req:false},
+  n:{lab:'Your next step',ph:'Plan one weekend trip for next month',hint:'No step to take? Then it was a loop. Log it as Caught one instead.',req:true}
+};
+const IDEAS=["The coffee was really good this morning", "I saw the sunrise today", "Caught a pretty sunset on the way home", "The weather was lovely today", "Got some sunlight on a short walk", "Heard birds outside my window", "The fresh air felt nice", "Finished a chore I'd been putting off", "Ticked something off my to-do list", "Made my bed this morning", "Did the laundry and folded it too", "Cleared out my inbox", "Fixed a bug that was bugging me", "Cooked a small meal and it turned out yummy", "Tried a new recipe and it worked", "Had a really good cup of chai", "Ate something I was craving", "Had a slow, unhurried breakfast", "A friend texted just to check in", "Had a good laugh with someone", "Called family and it felt nice", "A stranger was kind to me today", "Someone thanked me for my help", "Slept well last night", "Found a song I can't stop replaying", "Learned something new today", "Kept my Duolingo streak going", "Got a quiet moment to myself", "Took a long, warm shower", "My plants are growing", "Read a few pages of a book"];
+let order=[],oi=0,flip=null;
+function nextIdea(){
+  if(oi>=order.length){const last=order[order.length-1];order=IDEAS.slice();for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}if(order[0]===last)order.push(order.shift());oi=0}
+  return order[oi++];
+}
+const LS='spot-the-yellow-v1';
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const addDays=(d,n)=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x};
+const monday=d=>addDays(d,-((d.getDay()+6)%7));
+const rnd=n=>{const x=Math.sin(n*12.9898+78.233)*43758.5453;return x-Math.floor(x)};
+
+/* scenery: stars and grass drawn once */
+$('stars').innerHTML=[...Array(46)].map((_,i)=>{const x=(rnd(i+300)*800).toFixed(1),y=(rnd(i+400)*170).toFixed(1),r=(.6+rnd(i+500)*1.3).toFixed(2),o=(.35+rnd(i+600)*.6).toFixed(2);return `<circle cx="${x}" cy="${y}" r="${r}" opacity="${o}"/>`}).join('');
+$('grass').innerHTML=[...Array(90)].map((_,i)=>{const x=(i*9+rnd(i+700)*6).toFixed(1),s=(.6+rnd(i+800)*.9).toFixed(2),f=rnd(i+900)>.5?1:-1;return `<use href="#blade" transform="translate(${x} 362) scale(${(s*f).toFixed(2)} ${s})"/>`}).join('');
+
+let days={}, refl={}, mode='s', freshTs=0;
+const pts=k=>(days[k]?.entries||[]).reduce((a,e)=>a+(PTS[e.t]||0),0);
+
+function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LS)||'{}');days=o.days||{};refl=o.refl||{}}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({days,refl}))}catch(e){}}
+
+function setMode(k){
+  mode=k;
+  document.querySelectorAll('.mv').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  const m=MODES[k];$('lab').textContent=m.lab;$('note').classList.remove('fade');$('note').placeholder=k==='s'?nextIdea():m.ph;
+  const h=$('hint');h.textContent=m.hint;h.classList.remove('warn');
+}
+
+function renderField(){
+  const f=$('field'),es=days[key(new Date())]?.entries||[];
+  f.querySelectorAll('.fly').forEach(d=>d.remove());
+  es.forEach((e,i)=>{
+    let x=6+rnd(i+1)*86,y=14+rnd(i+57)*72;
+    if(x>60&&y<50)y+=36;
+    const sz=e.t==='s'?7:e.t==='c'?9:11;
+    const d=document.createElement('span');
+    d.className='fly'+(e.ts===freshTs?' new':'');
+    d.style.cssText=`left:${x}%;top:${y}%;--s:${sz}px;--d:${(5+rnd(i+11)*5).toFixed(1)}s;--t:${(2+rnd(i+23)*2.5).toFixed(1)}s;--dl:${(-rnd(i+31)*6).toFixed(1)}s;--dx:${((rnd(i+41)-.5)*30).toFixed(0)}px;--dy:${((rnd(i+43)-.5)*26).toFixed(0)}px`;
+    d.appendChild(document.createElement('i'));
+    f.appendChild(d);
+  });
+  const p=pts(key(new Date()));
+  $('empty').style.display=es.length?'none':'';
+  $('score').textContent=p;
+  $('arc').style.strokeDashoffset=(339.3*(1-Math.min(p,GOAL)/GOAL)).toFixed(1);
+  $('togo').textContent=p>=GOAL?'Goal lit!':`${GOAL-p} to today's goal`;
+}
+
+function renderLog(){
+  const es=days[key(new Date())]?.entries||[];
+  $('none').style.display=es.length?'none':'';
+  $('log').innerHTML=es.map((e,i)=>({e,i})).reverse().map(({e,i})=>{
+    const t=new Date(e.ts).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+    return `<li><span class="pt">+${PTS[e.t]}</span><span class="tx">${e.note?esc(e.note):esc(NAME[e.t])}<small>${esc(NAME[e.t])} · ${esc(t)}</small></span><button type="button" class="x" data-i="${i}" aria-label="Remove this entry">×</button></li>`;
+  }).join('');
+}
+
+function renderWeek(){
+  const today=new Date(),mon=monday(today),tk=key(today);
+  const list=[...Array(7)].map((_,i)=>{const d=addDays(mon,i);return{k:key(d),d,p:pts(key(d))}});
+  const total=list.reduce((a,x)=>a+x.p,0);
+  const last=[...Array(7)].reduce((a,_,i)=>a+pts(key(addDays(mon,i-7))),0);
+  $('wk').textContent=total;
+  $('vs').textContent=last?`points this week · last week ${last}`:'points this week';
+  const max=Math.max(GOAL,...list.map(x=>x.p));
+  $('week').innerHTML=list.map(x=>{
+    const h=x.p?Math.max(8,Math.round(x.p/max*86)):5;
+    const lab=x.d.toLocaleDateString([], {weekday:'narrow'});
+    return `<div class="bar${x.k===tk?' on':''}"><span>${x.p||''}</span><i class="${x.p?'':'z'}" style="height:${h}px"></i><b>${esc(lab)}</b></div>`;
+  }).join('');
+  let s=0,miss=0;
+  for(let i=0;i<730;i++){
+    const k=key(addDays(today,-i));
+    if(pts(k)>0){s++;miss=0}else{if(i===0)continue;miss++;if(miss>=2)break}
+  }
+  $('streak').textContent=s;
+}
+
+function renderRefl(){
+  const wk=key(monday(new Date()));
+  if(document.activeElement!==$('refl'))$('refl').value=refl[wk]||'';
+}
+
+function render(){
+  $('today').textContent=new Date().toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'});
+  renderField();renderLog();renderWeek();renderRefl();
+}
+
+function setStatus(){
+  $('status').textContent='Saved only on this device. Clearing browser data erases it.';
+}
+
+function persistDay(k){saveLocal()}
+
+$('comp').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const note=$('note').value.trim(),m=MODES[mode];
+  if(m.req&&!note){const h=$('hint');h.textContent='Write the one step first. It can be tiny.';h.classList.add('warn');$('note').focus();return}
+  const k=key(new Date());
+  freshTs=Date.now();
+  days[k]={entries:[...(days[k]?.entries||[]),{t:mode,note,ts:freshTs}]};
+  $('note').value='';setMode(mode);
+  render();persistDay(k);
+});
+
+document.querySelectorAll('.mv').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.k);$('note').focus()}));
+
+$('log').addEventListener('click',ev=>{
+  const b=ev.target.closest('.x');if(!b)return;
+  const k=key(new Date()),es=[...(days[k]?.entries||[])];
+  es.splice(Number(b.dataset.i),1);
+  days[k]={entries:es};freshTs=0;
+  render();persistDay(k);
+});
+
+$('saveRefl').addEventListener('click',()=>{
+  const wk=key(monday(new Date())),text=$('refl').value.trim();
+  refl[wk]=text;saveLocal();
+  $('savedMsg').textContent='Saved';setTimeout(()=>$('savedMsg').textContent='',2500);
+});
+
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){freshTs=0;render()}});
+
+loadLocal();setMode('s');render();
+setInterval(()=>{
+  const n=$('note');
+  if(mode!=='s'||n.value||document.hidden)return;
+  n.classList.add('fade');clearTimeout(flip);
+  flip=setTimeout(()=>{if(mode==='s'){n.placeholder=nextIdea()}n.classList.remove('fade')},400);
+},3200);
+
+setStatus();
+}
+</script>
+</body></html>
