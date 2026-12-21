@@ -1,410 +1,696 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tejal Daga</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tejal Daga · Software Engineer</title>
+<meta name="description" content="Tejal Daga: software engineer building backend services, test automation and AI/ML systems that hold up in production, with networking and hardware depth.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tejal-daga.vercel.app/">
+<meta property="og:title" content="Tejal Daga · Software Engineer">
+<meta property="og:description" content="Six years building software that has to work in the real world: backend services, test automation and AI/ML in production.">
+<meta property="og:image" content="https://tejal-daga.vercel.app/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tejal Daga · Software Engineer">
+<meta name="twitter:image" content="https://tejal-daga.vercel.app/images/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Layout: one scrolling page, boho rainbow-arch motif, each section washed in one of four pastels */
+:root{
+  --paper:#FBF9FC; --ink:#2E2A3B; --muted:#625C75; --line:#E6E0EE;
+  --butter:#FBF0BF; --sage:#D7ECD4; --sky:#D4E7F6; --lilac:#E5DBF5;
+  --butter-ink:#8A6D12; --sage-ink:#3E6B45; --sky-ink:#2F5E86; --lilac-ink:#6A4FA3;
+  --card:#FFFFFF; --accent:#6A4FA3;
+  --f-display:"Gloock", Georgia, "Times New Roman", serif;
+  --f-body:"Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-hand:"Caveat", "Segoe Print", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#1C1922; --ink:#EEE9F5; --muted:#B2AAC4; --line:#353042;
+  --butter:#463F2A; --sage:#2D3F30; --sky:#283A49; --lilac:#382F4C;
+  --butter-ink:#F1D978; --sage-ink:#A9D9A6; --sky-ink:#A8CDEE; --lilac-ink:#CDB9F3;
+  --card:#25212D; --accent:#CDB9F3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#1C1922; --ink:#EEE9F5; --muted:#B2AAC4; --line:#353042;
+  --butter:#463F2A; --sage:#2D3F30; --sky:#283A49; --lilac:#382F4C;
+  --butter-ink:#F1D978; --sage-ink:#A9D9A6; --sky-ink:#A8CDEE; --lilac-ink:#CDB9F3;
+  --card:#25212D; --accent:#CDB9F3; color-scheme:dark}
 
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@500&display=swap" rel="stylesheet">
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--f-body);margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(2rem,4.5vw,2.75rem)}
+h3{font-size:1.35rem}
+p{margin:0}
+.hand{font-family:var(--f-hand);font-weight:700;font-size:1.5rem;line-height:1;color:var(--muted)}
 
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.mark{font-family:var(--f-display);font-size:1.3rem;text-decoration:none;color:var(--ink)}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{display:block;padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:.95rem;font-weight:500}
+.nav ul a:hover{background:var(--lilac)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font:500 .95rem var(--f-body);cursor:pointer}
+@media (max-width:820px){
+  .menu-btn{display:block}
+  .nav ul{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;padding:8px 16px 16px}
+  .nav ul.open{display:flex}
+}
 
-    <link rel="stylesheet" href="css/style.css">
+/* hero */
+.hero{padding-block:clamp(48px,9vw,104px) clamp(40px,6vw,72px)}
+.hero-text{min-width:0}
+.hero h1{font-size:clamp(3.2rem,9vw,6.2rem);letter-spacing:-.01em}
+.roles{margin-top:18px;min-height:1.4em;font-family:var(--f-display);font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.3;display:flex;align-items:center}
+.typed{color:var(--lilac-ink);background:linear-gradient(transparent 62%,var(--lilac) 62%);padding-inline:2px;transition:color .3s}
+.typed.c1{color:var(--sky-ink);background:linear-gradient(transparent 62%,var(--sky) 62%)}
+.typed.c2{color:var(--sage-ink);background:linear-gradient(transparent 62%,var(--sage) 62%)}
+.typed.c3{color:var(--butter-ink);background:linear-gradient(transparent 62%,var(--butter) 62%)}
+.caret{display:inline-block;width:2px;height:1.05em;margin-left:4px;background:var(--ink);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{margin-top:26px;max-width:56ch;font-size:1.15rem;color:var(--muted)}
+.lede b{color:var(--ink);font-weight:700}
+.open{margin-top:22px;display:flex;flex-direction:column;gap:6px;max-width:62ch}
+.open p{font-size:.98rem;color:var(--ink)}
+.open b{display:inline-block;min-width:4.6em;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lilac-ink)}
+.cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;font-size:1rem;font-family:var(--f-body);cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{transform:translateY(-1px)}
+.socials{margin-top:22px;display:flex;gap:18px;flex-wrap:wrap;font-weight:500}
+.socials a{color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--muted)}
+.socials a:hover{color:var(--ink)}
 
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+/* numbers band */
+.proof{padding-block:8px 40px}
+.proof-lead{font-family:var(--f-hand);font-weight:700;font-size:1.5rem;color:var(--muted);margin-bottom:12px}
+.proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pf{display:flex;flex-direction:column;gap:6px;padding:20px 20px 22px;border-radius:20px;text-decoration:none;color:var(--ink);min-width:0;transition:transform .2s}
+.pf:hover{transform:translateY(-3px)}
+.pf b{font-family:var(--f-display);font-weight:400;font-size:clamp(1.8rem,3vw,2.3rem);line-height:1.1;font-variant-numeric:tabular-nums}
+.pf-kind{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.pf-ctx{font-size:.93rem;line-height:1.45;color:var(--ink);opacity:.85}
+.pf-lead{background:var(--lilac)} .pf-lead .pf-kind{color:var(--lilac-ink)}
+.pf-sol{background:var(--sky)} .pf-sol .pf-kind{color:var(--sky-ink)}
+.pf-ai{background:var(--sage)} .pf-ai .pf-kind{color:var(--sage-ink)}
+.pf-eng{background:var(--butter)} .pf-eng .pf-kind{color:var(--butter-ink)}
+@media (max-width:900px){.proof-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.proof-grid{grid-template-columns:1fr}}
 
+/* sections */
+section.block{padding-block:clamp(56px,8vw,96px)}
+.head{display:flex;flex-direction:column;gap:6px;margin-bottom:36px}
+.tint-lilac{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--lilac) 45%,transparent) 30%,transparent)}
+.tint-sage{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--sage) 45%,transparent) 30%,transparent)}
+.tint-sky{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--sky) 45%,transparent) 30%,transparent)}
+.tint-butter{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--butter) 55%,transparent) 30%,transparent)}
+
+/* about */
+.about{display:grid;grid-template-columns:280px 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.portrait{position:relative;width:100%;max-width:280px;aspect-ratio:4/5;border-radius:140px 140px 18px 18px;overflow:hidden;background:var(--lilac);border:6px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.about-text{min-width:0;display:flex;flex-direction:column;gap:18px;max-width:64ch}
+.about-text p.big{font-size:1.3rem;line-height:1.5}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+.route .stop{padding:8px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);line-height:1.25}
+.route .stop small{display:block;color:var(--muted);font-size:.8rem}
+.route .arrow{color:var(--muted)}
+.langs{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.langs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.langs li{padding:5px 13px;border-radius:999px;font-size:.92rem;font-weight:500;background:var(--card);border:1px solid var(--line)}
+.langs li:nth-child(1){background:var(--sky);border-color:transparent}
+.langs li:nth-child(2){background:var(--sage);border-color:transparent}
+.langs li:nth-child(3){background:var(--butter);border-color:transparent}
+.langs li:nth-child(4){background:var(--lilac);border-color:transparent}
+.langs p{color:var(--muted);font-size:.95rem;font-style:italic}
+.shift{margin-top:56px;display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,56px);align-items:center}
+.shift-intro{min-width:0;display:flex;flex-direction:column;gap:10px}
+.shift-intro h3{font-size:clamp(1.6rem,3.2vw,2.1rem);line-height:1.2}
+.shift-intro s{color:var(--muted);text-decoration-color:var(--lilac-ink);text-decoration-thickness:2px}
+.shift-intro p:last-child{color:var(--muted)}
+.questions{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;counter-reset:q}
+.questions li{counter-increment:q;padding:18px 18px 20px;border-radius:18px;font-family:var(--f-display);font-size:1.2rem;line-height:1.3;display:flex;flex-direction:column;gap:8px;min-width:0}
+.questions li::before{content:"Q" counter(q);font:700 .78rem var(--f-body);letter-spacing:.1em}
+.questions li:nth-child(1){background:var(--sky)} .questions li:nth-child(1)::before{color:var(--sky-ink)}
+.questions li:nth-child(2){background:var(--sage)} .questions li:nth-child(2)::before{color:var(--sage-ink)}
+.questions li:nth-child(3){background:var(--butter)} .questions li:nth-child(3)::before{color:var(--butter-ink)}
+.questions li:nth-child(4){background:var(--card);border:1px solid var(--line)} .questions li:nth-child(4)::before{color:var(--lilac-ink)}
+.terrain{margin-top:48px;display:flex;flex-direction:column;gap:12px}
+.terrain h3{font-family:var(--f-body);font-weight:700;font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.terrain ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.terrain li{padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:500}
+.terrain p{color:var(--muted)}
+.next{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);padding:clamp(22px,4vw,36px);border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.next>div{min-width:0}
+.next h3{font-size:clamp(1.4rem,2.8vw,1.8rem);line-height:1.2;margin-top:6px}
+.next-body{display:flex;flex-direction:column;gap:14px}
+.areas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.areas li{padding:6px 13px;border-radius:999px;font-weight:500;font-size:.95rem;background:var(--lilac);color:var(--lilac-ink)}
+.areas li:nth-child(2){background:var(--sky);color:var(--sky-ink)} .areas li:nth-child(3){background:var(--sage);color:var(--sage-ink)} .areas li:nth-child(4){background:var(--butter);color:var(--butter-ink)}
+.where{color:var(--muted);font-size:.95rem}
+.where.reloc{color:var(--ink);font-weight:700;font-size:1rem}
+@media (max-width:820px){.shift,.next{grid-template-columns:1fr}}
+@media (max-width:480px){.questions{grid-template-columns:1fr}}
+.easel-links{display:flex;flex-wrap:wrap;gap:10px}
+.easel{margin-top:48px;padding:20px 22px;border-radius:18px;border:1.5px dashed var(--lilac-ink);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.easel .hand{color:var(--lilac-ink);font-size:1.7rem}
+.easel p{flex:1 1 280px;min-width:0}
+@media (max-width:820px){.about{grid-template-columns:1fr}.portrait{max-width:220px}}
+
+/* experience */
+.job{display:grid;grid-template-columns:200px 1fr;gap:28px;padding-block:32px;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.when{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.95rem}
+.when .place{display:block;margin-top:4px}
+.job-body{min-width:0}
+.job-body h3{font-size:1.6rem}
+.co{margin-top:4px;font-weight:700}
+.co em{font-style:normal;font-weight:400;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:.82rem;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--lilac);color:var(--lilac-ink)}
+.tag.s{background:var(--sage);color:var(--sage-ink)} .tag.b{background:var(--sky);color:var(--sky-ink)} .tag.y{background:var(--butter);color:var(--butter-ink)}
+.job ul{margin:16px 0 0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px;max-width:72ch}
+.job li::marker{color:var(--accent)}
+.job li b{font-weight:700}
+.head-note{color:var(--muted);max-width:60ch;margin-top:6px}
+.legend{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.legend li{font-size:.85rem;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--k-bg);color:var(--k-ink)}
+.k-lead{--k-bg:var(--card);--k-ink:var(--muted)}
+.k-sol{--k-bg:var(--sky);--k-ink:var(--sky-ink)}
+.k-data{--k-bg:var(--butter);--k-ink:var(--butter-ink)}
+.k-ai{--k-bg:var(--sage);--k-ink:var(--sage-ink)}
+.k-eng{--k-bg:var(--lilac);--k-ink:var(--lilac-ink)}
+.legend li.k-lead,.group.k-lead h4{border:1px solid var(--line)}
+.summary{margin-top:10px;max-width:68ch;font-size:1.08rem}
+.concurrent{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.prog b{font-family:var(--f-display);font-weight:400;font-size:1.25rem}
+.prog span:last-child{font-size:.92rem;color:var(--muted)}
+.live{align-self:flex-start;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sage-ink);display:inline-flex;align-items:center;gap:6px}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sage-ink)}
+.live.past{color:var(--muted)} .live.past::before{background:var(--line)}
+.group{margin-top:20px}
+.group h4{display:inline-block;margin:0;font:700 .8rem var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:var(--k-bg);color:var(--k-ink)}
+.group ul{margin-top:10px}
+.stackline{margin-top:12px;font-size:.92rem;color:var(--muted);max-width:72ch}
+.stackline b{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-right:6px}
+@media (max-width:760px){.concurrent{grid-template-columns:1fr}}
+.now{margin-top:18px;padding:14px 18px;border-radius:14px;background:var(--sage);color:var(--ink);max-width:72ch}
+.now b{color:var(--sage-ink)}
+@media (max-width:700px){.job{grid-template-columns:1fr;gap:8px}}
+
+.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;gap:14px;min-width:0}
+.case-kind{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lilac-ink)}
+.case:nth-child(2) .case-kind{color:var(--sky-ink)}
+.case h3{font-size:clamp(1.4rem,2.6vw,1.75rem);line-height:1.2}
+.case-sub{color:var(--muted)}
+.glance{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 0}
+.glance div{padding:12px;border-radius:14px;min-width:0}
+.glance div:nth-child(1){background:var(--lilac)} .glance div:nth-child(2){background:var(--sky)} .glance div:nth-child(3){background:var(--sage)}
+.glance dt{font-family:var(--f-display);font-size:1.35rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.case .btn{margin-top:auto;align-self:flex-start}
+@media (max-width:760px){.cases{grid-template-columns:1fr}}
+.glance dd{margin:4px 0 0;font-size:.85rem;color:var(--ink)}
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.proj .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.proj .kind{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.proj:nth-child(1) .kind{color:var(--lilac-ink)} .proj:nth-child(2) .kind{color:var(--sage-ink)} .proj:nth-child(3) .kind{color:var(--sky-ink)} .proj:nth-child(4) .kind{color:var(--butter-ink)}
+.swatch{width:46px;height:23px;border-radius:46px 46px 0 0;flex:none}
+.proj:nth-child(1) .swatch{background:var(--lilac)} .proj:nth-child(2) .swatch{background:var(--sage)} .proj:nth-child(3) .swatch{background:var(--sky)} .proj:nth-child(4) .swatch{background:var(--butter)}
+.proj h3{font-size:1.5rem}
+.proj p{color:var(--muted)}
+.proj .why{color:var(--ink);font-size:.97rem;padding-top:10px;border-top:1px dashed var(--line)}
+.stack{font-size:.88rem;color:var(--muted)}
+.proj a.repo{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:8px 14px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);font-weight:700;font-size:.92rem;text-decoration:none}
+.proj a.repo span:first-of-type{overflow-wrap:anywhere}
+.proj a.repo:hover{background:var(--ink);color:var(--paper)}
+.proj a.repo .go{opacity:.7}
+.more{margin-top:22px;color:var(--muted)}
+@media (max-width:760px){.projects{grid-template-columns:1fr}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:56px}
+.skill h3{font-family:var(--f-body);font-weight:700;font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.skill ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.skill li{padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.92rem}
+
+/* education */
+.edu{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.school{padding:26px;border-radius:120px 120px 20px 20px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.school:nth-child(1){background:var(--sky)} .school:nth-child(2){background:var(--butter)}
+.school .deg{font-weight:700;margin-top:8px}
+.school .meta{color:var(--muted);font-size:.95rem;font-variant-numeric:tabular-nums}
+.school .honors{font-family:var(--f-hand);font-size:1.35rem;font-weight:700;margin-top:4px}
+@media (max-width:700px){.edu{grid-template-columns:1fr}.school{border-radius:90px 90px 20px 20px}}
+
+/* resume */
+.resume{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,56px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,44px)}
+.resume>div{min-width:0}
+.resume p{color:var(--muted);margin-top:14px;max-width:56ch}
+.lanes{display:flex;flex-direction:column;gap:10px}
+.lane{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:14px}
+.lane:nth-child(1){background:var(--lilac)} .lane:nth-child(2){background:var(--sage)} .lane:nth-child(3){background:var(--sky)}
+.lane b{display:block}
+.lane span{font-size:.93rem;color:var(--ink)}
+@media (max-width:760px){.resume{grid-template-columns:1fr}}
+
+/* contact */
+.contact{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.contact h2{font-size:clamp(2.4rem,6vw,3.6rem)}
+.contact p{max-width:52ch;color:var(--muted)}
+.email{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:8px}
+.email code{font:500 1.15rem var(--f-body);padding:10px 18px;border-radius:999px;background:var(--lilac);color:var(--lilac-ink);user-select:all;word-break:break-all}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
+.links a{padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:700;color:var(--ink);border:1.5px solid var(--line);background:var(--card)}
+.links a:hover{border-color:var(--ink)}
+footer{padding-block:28px 40px;color:var(--muted);font-size:.9rem;text-align:center}
+.cases{margin-top:40px}
+#cases .shift{margin-top:0}
+#skills .skills{margin-top:36px}
+.beyond{display:flex;flex-direction:column;gap:18px}
+.closing{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,40px);align-items:start}
+.close-roles{display:flex;flex-direction:column;gap:14px;min-width:0}
+.close-roles h3{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2}
+.close-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;gap:14px;min-width:0}
+.close-card h3{font-size:1.4rem}
+.close-card p{color:var(--muted)}
+.close-card .cta{margin-top:0}
+.close-card .email,.close-card .links{justify-content:flex-start;margin-top:0}
+.close-card p.close-note{color:var(--ink)}
+@media (max-width:820px){.closing{grid-template-columns:1fr}}
+.target-roles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.target-roles li{padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-family:var(--f-display);font-size:1.25rem;line-height:1.2}
+.areas-lead{color:var(--muted);margin-top:6px}
+@media (max-width:480px){.target-roles{grid-template-columns:1fr}}
+.where.reloc{display:flex;align-items:center;gap:8px}
+.where.reloc svg{color:var(--lilac-ink);flex:none}
+</style>
 
 </head>
-
 <body>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top">Tejal Daga</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#cases">Stories</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
 
-    <!-- Header and Navigation -->
-    <header>
-        <nav>
-            <ul>
-                <li><a href="#about">About Me</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact Me</a></li>
-                <li><a href="https://drive.google.com/file/d/15SwMOLBdceJ8XPORwvbDcq7wfNHbTfhH/view?usp=drive_link" download>Download Resume</a></li>
-            </ul>
-        </nav>
-    </header>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="hand">hi, I'm</p>
+      <h1>Tejal Daga</h1>
+      <p class="roles" aria-label="Software Engineer, AI Solutions Engineer, Tech Enthusiast, Lifelong Learner"><span class="typed" id="typed" aria-hidden="true">Software Engineer</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="lede">I write software that has to hold up outside a demo: <b>backend services</b>, <b>automation frameworks</b>, <b>diagnostic tools</b> and <b>ML systems in production</b>. I like problems that don't stay in one layer, and I enjoy owning work end to end, from a fuzzy requirement to something people rely on. When the right tool doesn't exist, I build it.</p>
+      <div class="open">
+        <p><b>Open to</b> Software Engineer · Software Developer · AI Engineer · AI Solutions Engineer roles</p>
+      </div>
+      <div class="cta">
+        <a class="btn solid" href="#resume">See my resume</a>
+        <a class="btn" href="#contact">Say hello</a>
+      </div>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/tejalrdaga/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/TejalRD" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</header>
 
-    <section id="hero">
-        <div id="static-name">
-            <h2>Hi, I'm <span id="name">Tejal Daga</span></h2> <!-- Static name -->
+<section class="proof" aria-label="What I bring">
+  <div class="wrap">
+    <p class="proof-lead">What that looks like in practice</p>
+    <div class="proof-grid">
+      <a class="pf pf-lead" href="#experience">
+        <span class="pf-kind">Test automation</span>
+        <b>10× faster</b>
+        <span class="pf-ctx">test runs, from hardware-integrated test systems I designed for gateways, modems and fiber devices</span>
+      </a>
+      <a class="pf pf-sol" href="#experience">
+        <span class="pf-kind">Applied AI/ML</span>
+        <b>5× faster</b>
+        <span class="pf-ctx">device grading with a PyTorch vision model that grades a phone in about 20 seconds, live at 15 global sites</span>
+      </a>
+      <a class="pf pf-ai" href="#experience">
+        <span class="pf-kind">Cross-layer debugging</span>
+        <b>36% → 89%</b>
+        <span class="pf-ctx">pass rate, after tracing a failure through test code, device boot timing and floor process</span>
+      </a>
+      <a class="pf pf-eng" href="#experience">
+        <span class="pf-kind">Backend performance</span>
+        <b>40% faster</b>
+        <span class="pf-ctx">transactions and queries across 30,000+ client databases on a SaaS platform</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="block tint-lilac" id="about">
+  <div class="wrap">
+    <div class="head"><p class="hand">a little about me</p><h2>About me</h2></div>
+    <div class="about">
+      <div class="portrait">
+        <img src="images/me.jpg" alt="Portrait of Tejal Daga" onerror="this.remove()">
+      </div>
+      <div class="about-text">
+        <p>I started my career thinking good software was about clean code. Then I watched code meet the real world, and learned that's where the interesting problems are.</p>
+        <p>I trained in Computer Engineering and Computer Science. My work started in enterprise SaaS and backend systems, and it has pulled me steadily closer to the physical world: test automation for connected devices, networking, firmware, production systems, and AI/ML models that make real decisions about real hardware.</p>
+        <p>What I enjoy most is debugging that doesn't stay in one place. Sometimes the answer is in a slow query, sometimes in a model's training data, sometimes in a device that isn't ready when the code expects it. I go wherever the problem goes, and I like owning the fix end to end.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="experience">
+  <div class="wrap">
+    <div class="head"><p class="hand">where I've been building</p><h2>Work experience</h2>
+      <p class="head-note">Each role is grouped by the kind of work involved, so you can jump to what matters for yours.</p>
+      <ul class="legend" aria-label="Kinds of work">
+        <li class="k-eng">Engineering</li><li class="k-ai">AI / ML</li><li class="k-sol">Debugging &amp; design</li><li class="k-lead">Technical ownership</li>
+      </ul>
+    </div>
+
+    <article class="job">
+      <div class="when">Jul 2023 – Present<span class="place">West Chester, PA</span></div>
+      <div class="job-body">
+        <h3>Software Engineer</h3>
+        <p class="co">Communications Test Design Inc. <em>(CTDI)</em></p>
+        <p class="summary">Software engineering for device qualification and refurbishment in reverse logistics. I build the test automation, firmware tooling and AI/ML systems that decide what happens to each returned device, and own technical delivery across customer programs.</p>
+
+        <div class="concurrent" aria-label="Programs">
+          <div class="prog">
+            <span class="live">Ongoing</span>
+            <b>Optimum</b>
+            <span>Fiber, cable modems, HSI gateways and legacy devices: test software, automation and production rollout.</span>
+          </div>
+          <div class="prog">
+            <span class="live">Ongoing · building from scratch</span>
+            <b>Google Fiber</b>
+            <span>Designing and developing the functional test software for fiber and extender devices, from test specs and architecture to the lab network.</span>
+          </div>
+          <div class="prog">
+            <span class="live past">Completed</span>
+            <b>T-Mobile</b>
+            <span>Device qualification test systems and architecture documentation.</span>
+          </div>
         </div>
 
-        <div id="typewriter-line">
-            <span id="typewriter"></span> <!-- Typewriter text will be appended here -->
+        <div class="group k-eng"><h4>Engineering</h4><ul>
+          <li>Designing and developing functional test software from scratch for <b>Google Fiber</b> fiber and extender devices: defining the test specs and test architecture, analyzing requirements with the customer, and working with the network team on the network and routing the units need.</li>
+          <li>Designed hardware-integrated automated test systems for gateways, cable modems and fiber devices, covering both the test-station setup and the control software in C#, .NET, SQL and Selenium. They validate Ethernet, Wi-Fi, TCP/IP and provisioning, and cut test execution time <b>10×</b>.</li>
+          <li>Engineered a firmware-over-fiber upgrade on existing multi-unit testers, 10 devices at a time with automated retries and version readback, moving <b>4,000 devices</b> from v1.0 to v2.0 two weeks ahead of launch with no new hardware. <a href="https://medium.com/@dagatejal/the-firmware-upgrade-that-didnt-need-a-new-bench-ee9c6ee21509" target="_blank" rel="noopener">Read the story ↗</a></li>
+          <li>Built REST APIs, AWS Lambda functions and logging pipelines in C# and Python that orchestrate validation and track test metrics, failures and system performance across production sites.</li>
+          <li>Scaled throughput from 35K to <b>40K units a week</b> and first-pass yield from about 70% to <b>85%+</b> with multi-threaded, parallel test execution on Linux test stations.</li>
+          <li>Set up CI/CD with GitHub Actions, with test telemetry for execution time, pass/fail rates and logs.</li>
+        </ul>
+        <p class="stackline"><b>Stack</b> C# · .NET · Python · SQL · Selenium · REST APIs · AWS Lambda · GitHub Actions · Linux · TCP/IP · Fiber / GPON / XGS-PON</p></div>
+
+        <div class="group k-ai"><h4>AI / ML</h4><ul>
+          <li>Designed and deployed a PyTorch CNN that grades cosmetic damage on mobile phones, trained on 20K+ images and running at <b>15 global sites</b>. It grades a phone in about 20 seconds instead of a couple of minutes by hand, for <b>5×</b> throughput and about 30% more accurate grades than manual inspection.</li>
+        </ul></div>
+
+        <div class="group k-sol"><h4>Debugging &amp; design</h4><ul>
+          <li>Root-caused a pass rate stuck at <b>36%</b>. Fixes to the Wi-Fi test logic reached 53%, and working with Operations showed the device's Ethernet port wasn't ready right after boot. Changing the test sequence took it to <b>89%</b>, and it held above the 85% target. <a href="https://medium.com/@dagatejal/half-the-fix-wasnt-in-the-code-1b2841745c39" target="_blank" rel="noopener">Read the story ↗</a></li>
+          <li>Turn ambiguous customer requirements into technical designs: research device specs, define scope, and write architecture docs and SOPs in Visio and Confluence.</li>
+        </ul></div>
+
+        <div class="group k-lead"><h4>Technical ownership</h4><ul>
+          <li>Own technical delivery across 8 device models, 6 vendor partners and 2 production sites for <b>T-Mobile</b>, <b>Optimum</b> and <b>Google Fiber</b> programs, with weekly cross-site reviews and KPI dashboards in Jira and Tableau.</li>
+          <li>On Google Fiber, coordinate with manufacturing and operations teams on hardware availability and site support, so the test software lands on a line that's ready for it.</li>
+        </ul></div>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="when">Jan – Oct 2022<span class="place">Binghamton, NY</span></div>
+      <div class="job-body">
+        <h3>Research Assistant</h3>
+        <p class="co">SUNY Research Foundation</p>
+        <p class="summary">Applied ML for a manufacturing partner, from an open question to a working tool.</p>
+        <div class="group k-eng"><h4>Engineering</h4><ul>
+          <li>Built a quotation generation system for the partner's machine shop in Python, JavaScript and HTML, replacing a manual, spreadsheet-driven quoting process.</li>
+        </ul></div>
+        <div class="group k-ai"><h4>AI / ML</h4><ul>
+          <li>Scoped an open-ended pricing question into a technical plan, then delivered an ML pipeline that predicts quote prices from historical job data through feature engineering and predictive modeling.</li>
+        </ul>
+        <p class="stackline"><b>Stack</b> Python · machine learning · JavaScript · HTML</p></div>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="when">Aug 2018 – Jul 2021<span class="place">Pune, India</span></div>
+      <div class="job-body">
+        <h3>Software Engineer</h3>
+        <p class="co">Yardi Systems</p>
+        <p class="summary">Backend engineering on RentCafe, a property management SaaS platform with international payments capabilities.</p>
+        <div class="group k-eng"><h4>Engineering</h4><ul>
+          <li>Launched international payments for RentCafe, serving 14,000+ customers, using C#, .NET, REST APIs, SQL and Azure, with OAuth authentication and encrypted transaction workflows.</li>
+          <li>Improved transaction and query performance by <b>40%</b> by redesigning SQL queries and stored procedures across 30,000+ client databases.</li>
+          <li>Built modular data services and automation scripts in Java, SQL and JavaScript, cutting manual data reconciliation by <b>20%</b> across distributed client systems.</li>
+        </ul>
+        <p class="stackline"><b>Stack</b> C# · .NET · REST APIs · SQL Server · Azure · Java · JavaScript · OAuth</p></div>
+        <div class="group k-lead"><h4>Technical ownership</h4><ul>
+          <li>Delivered features through the full Agile lifecycle with Product, QA and Account Management, and mentored 2 junior engineers through onboarding, code reviews and release practices.</li>
+        </ul></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="block tint-sky" id="projects">
+  <div class="wrap">
+    <div class="head"><p class="hand">things I've shipped</p><h2>Projects</h2></div>
+    <div class="projects">
+      <article class="proj">
+        <div class="top"><span class="kind">AI · Network diagnostics</span><span class="swatch"></span></div>
+        <h3>PacketLens AI</h3>
+        <p>Reads packet logs and explains network failures in plain language, using local LLMs so no data leaves the machine.</p>
+        <p class="stack">Java · Spring Boot · Ollama · local LLMs</p>
+        <p class="why">Picked up by other network engineers at CTDI beyond my own use.</p>
+        <a class="repo" href="https://github.com/TejalRD/packetlens-ai" target="_blank" rel="noopener" aria-label="View TejalRD/packetlens-ai on GitHub"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>TejalRD/packetlens-ai</span><span class="go" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="proj">
+        <div class="top"><span class="kind">AI · Team productivity</span><span class="swatch"></span></div>
+        <h3>Meeting Action Tracker</h3>
+        <p>Paste raw meeting notes and get a checklist of tasks with owners and due dates, extracted by a local model with no API key or per-call cost.</p>
+        <p class="stack">Python · Ollama · JavaScript</p>
+        <p class="why">Built because decisions get made in meetings and lost right after.</p>
+        <a class="repo" href="https://github.com/TejalRD/Meeting-action-tracker" target="_blank" rel="noopener" aria-label="View TejalRD/Meeting-action-tracker on GitHub"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>TejalRD/Meeting-action-tracker</span><span class="go" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="proj">
+        <div class="top"><span class="kind">AI · Speech &amp; NLP</span><span class="swatch"></span></div>
+        <h3>YTSummarAI</h3>
+        <p>Turns a YouTube link into a short summary: audio extraction, local Whisper transcription, then transformer summarization in a Streamlit UI.</p>
+        <p class="stack">Python · Whisper · Hugging Face · FFmpeg · Streamlit</p>
+        <p class="why">Runs fully locally, so it's private and free to use.</p>
+        <a class="repo" href="https://github.com/TejalRD/Video-Summarizer-AI" target="_blank" rel="noopener" aria-label="View TejalRD/Video-Summarizer-AI on GitHub"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>TejalRD/Video-Summarizer-AI</span><span class="go" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="proj">
+        <div class="top"><span class="kind">Data · Social analytics</span><span class="swatch"></span></div>
+        <h3>Game Trends</h3>
+        <p>Measured how fans engaged with the 2022 FIFA World Cup and T20 World Cup across Twitter, Reddit and YouTube, including sentiment and abusive content.</p>
+        <p class="stack">Python · Flask · MongoDB · VADER · TextBlob</p>
+        <p class="why">A five-person grad school team project at Binghamton.</p>
+        <a class="repo" href="https://github.com/TejalRD/Analyzing-sports-insights-Results" target="_blank" rel="noopener" aria-label="View TejalRD/Analyzing-sports-insights-Results on GitHub"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>TejalRD/Analyzing-sports-insights-Results</span><span class="go" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+    <p class="more">I also keep my <a href="https://github.com/TejalRD/Prompt-Engineering" target="_blank" rel="noopener">prompt engineering notes and cheat sheet</a> public. More on <a href="https://github.com/TejalRD" target="_blank" rel="noopener">GitHub</a>.</p>
+  </div>
+</section>
+
+<section class="block" id="cases">
+  <div class="wrap">
+    <div class="head"><p class="hand">how I work through a problem</p><h2>Engineering stories</h2>
+      <p class="head-note">Longer write-ups on Medium: things I've built, failures I've studied, and whatever I'm currently digging into.</p>
+    </div>
+
+    <div class="shift">
+      <div class="shift-intro">
+        <p class="hand">the shift</p>
+        <h3>At some point I stopped asking only <s>"Does this work?"</s></h3>
+        <p>and started asking harder questions. They shape how I build, whatever the project.</p>
+      </div>
+      <ol class="questions">
+        <li><span>Will it still work at 40,000 units a week?</span></li>
+        <li><span>What if the device isn't ready when the code expects it?</span></li>
+        <li><span>Is the model right, or just confident?</span></li>
+        <li><span>What does this look like when it fails at 2 a.m.?</span></li>
+      </ol>
+    </div>
+
+    <div class="cases">
+      <article class="case">
+        <p class="case-kind">From my work · firmware tooling</p>
+        <h3>The firmware upgrade that didn't need a new bench</h3>
+        <p class="case-sub">4,000 devices needed new firmware before launch. Instead of building two new benches, I automated the upgrade over fiber on testers we already had.</p>
+        <dl class="glance">
+          <div><dt>10 at once</dt><dd>devices per run</dd></div>
+          <div><dt>2 weeks</dt><dd>to production software</dd></div>
+          <div><dt>$20K+</dt><dd>hardware avoided</dd></div>
+        </dl>
+        <a class="btn solid" href="https://medium.com/@dagatejal/the-firmware-upgrade-that-didnt-need-a-new-bench-ee9c6ee21509" target="_blank" rel="noopener">Read on Medium ↗</a>
+      </article>
+      <article class="case">
+        <p class="case-kind">Industry review · release engineering</p>
+        <h3>Knight Capital, 2012: anatomy of a release-control failure</h3>
+        <p class="case-sub">One server out of eight missed a deployment, and $460M was gone in 45 minutes. What failed in the release process around the code.</p>
+        <dl class="glance">
+          <div><dt>$460M</dt><dd>lost</dd></div>
+          <div><dt>45 min</dt><dd>of runaway trading</dd></div>
+          <div><dt>97</dt><dd>warning emails unread</dd></div>
+        </dl>
+        <a class="btn solid" href="https://medium.com/@dagatejal/knight-capital-2012-anatomy-of-a-release-control-failure-9115599fd19d" target="_blank" rel="noopener">Read on Medium ↗</a>
+      </article>
+    </div>
+    <p class="more"><a href="https://medium.com/@dagatejal" target="_blank" rel="noopener">See everything I've written on Medium ↗</a></p>
+  </div>
+</section>
+
+<section class="block tint-butter" id="skills">
+  <div class="wrap">
+    <div class="head"><p class="hand">what I work with</p><h2>Skills</h2></div>
+    <div class="terrain">
+      <h3>Ground I've covered</h3>
+      <ul>
+        <li>Backend &amp; distributed systems</li><li>Test automation</li><li>Applied AI/ML</li><li>Computer vision</li><li>LLM tooling</li><li>Networking &amp; fiber</li><li>Hardware–software integration</li><li>Enterprise SaaS</li><li>Production systems</li>
+      </ul>
+      <p>Range like this is why my favorite bugs are the ones that cross layers.</p>
+    </div>
+    <div class="skills">
+      <div class="skill"><h3>Engineering</h3><ul><li>Python</li><li>C# / .NET</li><li>Java / Spring Boot</li><li>SQL</li><li>REST APIs</li><li>Selenium</li><li>Multithreading</li></ul></div>
+      <div class="skill"><h3>AI &amp; ML</h3><ul><li>PyTorch</li><li>Computer vision</li><li>LLMs</li><li>Ollama</li><li>LangChain</li><li>Prompt engineering</li></ul></div>
+      <div class="skill"><h3>Systems &amp; cloud</h3><ul><li>Linux</li><li>TCP/IP</li><li>GPON / XGS-PON</li><li>Docker</li><li>GitHub Actions</li><li>AWS</li><li>GCP</li><li>Azure</li></ul></div>
+      <div class="skill"><h3>Ways of working</h3><ul><li>Agile / Scrum</li><li>Jira</li><li>Confluence</li><li>Tableau</li><li>Technical docs</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="education">
+  <div class="wrap">
+    <div class="head"><p class="hand">where it started</p><h2>Education</h2></div>
+    <div class="edu">
+      <div class="school">
+        <h3>Binghamton University, SUNY</h3>
+        <p class="deg">M.S. in Computer Science</p>
+        <p class="meta">Binghamton, NY · 2021 – May 2023</p>
+        <p class="honors">Dean's List · Dr. Bhagwan Gajwani Fellowship</p>
+      </div>
+      <div class="school">
+        <h3>Savitribai Phule Pune University</h3>
+        <p class="deg">B.E. in Computer Engineering</p>
+        <p class="meta">Pune, India · 2014 – May 2018</p>
+        <p class="honors">networks, algorithms &amp; first lines of code</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block tint-lilac" id="beyond">
+  <div class="wrap">
+    <div class="head"><p class="hand">a little more about me</p><h2>Beyond work</h2></div>
+    <div class="beyond">
+      <div class="route" aria-label="Places I've lived">
+          <div class="stop">Pune<small>where I learned to code</small></div><span class="arrow">→</span>
+          <div class="stop">Binghamton<small>grad school &amp; snow</small></div><span class="arrow">→</span>
+          <div class="stop">Philadelphia<small>home right now</small></div>
         </div>
-
-        <div id="social-icons">
-            <!-- LinkedIn Icon -->
-            <a href="https://www.linkedin.com/in/tejalrdaga/" target="_blank" class="icon">
-                <i class="fab fa-linkedin"></i>
-            </a>
-
-            <!-- GitHub Icon -->
-            <a href="https://github.com/TejalRD" target="_blank" class="icon">
-                <i class="fab fa-github"></i>
-            </a>
-
-            <!-- Resume Download Icon -->
-            <a href="https://drive.google.com/file/d/15SwMOLBdceJ8XPORwvbDcq7wfNHbTfhH/view?usp=drive_link" download class="icon">
-                <i class="fas fa-file-download"></i>
-            </a>
+      <div class="langs">
+          <ul aria-label="Languages I speak"><li>English</li><li>Hindi</li><li>Marwari</li><li>Marathi</li><li>German</li></ul>
+          <p>Growing up between languages made switching contexts feel natural. It still comes in handy at work.</p>
         </div>
-    </section>
+    </div>
+    <div class="easel">
+      <span class="hand">off the clock</span>
+      <p>When you won't find me exploring tech, you'll find me painting. Art keeps my eye for detail sharp and my patience long. And every so often a topic pulls me down a research rabbit hole, so I pull together what I've read and put it on Medium. Take a look and see if anything catches your eye.</p>
+      <div class="easel-links">
+        <a class="btn" href="https://www.instagram.com/artworkbytejal/" target="_blank" rel="noopener">@artworkbytejal</a>
+        <a class="btn" href="https://medium.com/@dagatejal" target="_blank" rel="noopener">Medium</a>
+      </div>
+    </div>
+  </div>
+</section>
 
+<section class="block tint-sage" id="contact">
+  <div class="wrap">
+    <div class="head"><p class="hand">let's talk</p><h2>What's next</h2></div>
+    <div class="closing">
+      <div class="close-roles">
+        <h3>The roles I'm looking for</h3>
+        <ul class="target-roles"><li>Software Engineer</li><li>Software Developer</li><li>AI Engineer</li><li>AI Solutions Engineer</li></ul>
+        <p class="areas-lead">In areas like:</p>
+        <ul class="areas"><li>AI / ML applications</li><li>Backend systems</li><li>Platforms &amp; infrastructure</li><li>Developer tools</li><li>Hardware + software systems</li></ul>
+        <p class="where reloc"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Open to relocating anywhere in the United States.</span></p>
+      </div>
+      <div class="close-card" id="resume">
+        <h3>Resume &amp; contact</h3>
+        <p>A software engineer who builds automation, diagnostics and AI/ML systems that run in production. Working close to networks and hardware has taught me to follow a problem through every layer, from the code down to the device.</p>
+        <div class="cta"><a class="btn solid" href="Tejal_Daga_Resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a></div>
+        <p class="close-note">Hiring, or want to swap notes on a tricky bug? I'd love to hear from you.</p>
+        <div class="email">
+      <code id="email">dagatejal@gmail.com</code>
+      <button class="btn" id="copyBtn" type="button">Copy email</button>
+    </div>
+        <div class="links">
+      <a href="https://www.linkedin.com/in/tejalrdaga/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/TejalRD" target="_blank" rel="noopener">GitHub</a>
+    </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Font Awesome CDN -->
-    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+<footer><div class="wrap">Designed and built by Tejal Daga · 2026</div></footer>
 
+<script>
+(function(){
+  var btn=document.getElementById('menuBtn'), menu=document.getElementById('menu');
+  btn.addEventListener('click',function(){var o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
 
+  var roles=['Software Engineer','AI Solutions Engineer','Tech Enthusiast','Lifelong Learner'];
+  var el=document.getElementById('typed'), r=0, n=roles[0].length, del=false;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function paint(){el.textContent=roles[r].slice(0,n);el.className='typed'+(r%4?' c'+(r%4):'')}
+  if(reduce){
+    setInterval(function(){r=(r+1)%roles.length;n=roles[r].length;paint()},1500);
+  }else{
+    (function tick(){
+      var wait=del?40:85;
+      if(!del&&n===roles[r].length){del=true;wait=1500}
+      else if(del&&n===0){del=false;r=(r+1)%roles.length;wait=350}
+      else{n+=del?-1:1;paint()}
+      setTimeout(tick,wait);
+    })();
+  }
 
-    <!-- About Me Section -->
-    <!--<section id="about">
-        <h2>About Me</h2>
-        <div class="about-content">-->
-    <!--<div class="about-boxes">
-        <div class="box">Creative Thinker</div>
-        <div class="box">Problem Solver</div>
-        <div class="box">Tech Enthusiast</div>
-    </div>-->
-    <!--<img src="images/Me.jpg" alt="Your profile picture">
-            <div class="about-text">
-                <p>I'm a software engineer with a deep passion for crafting impactful solutions. Whether it's optimizing workflows, developing machine learning models, or creating dynamic applications, I thrive on turning complex challenges into streamlined, user-friendly products. When I'm not coding, you can find me painting, diving into a good book, or championing TFG-Tech For Good. My journey is all about blending creativity with technical expertise to make a difference in both the digital and real world.</p>
-                <a href="#contact" class="connect-button">Let's Connect</a>
-            </div>
-            </>
-        </div>
-    </section>-->
-
-    <section id="about">
-        <h2>About Me</h2>
-        <div class="about-container">
-            <!-- Profile Image -->
-            <img src="images/Me.jpg" alt="Profile Picture" class="profile-pic">
-
-            <!-- About Text Content -->
-            <div class="about-text">
-                <p>
-                    I'm a software engineer passionate about crafting impactful solutions.
-                    Whether it's <strong>building scalable applications</strong>,
-                    <strong>developing machine learning models or optimizing workflows</strong>, I thrive on tackling complex challenges.
-                </p>
-
-                <p>
-                    When I'm not coding, you can find me painting, reading a good book, and championing Tech for Good (TFG) initiatives.
-                </p>
-
-                <p>
-                    My goal is to blend creativity with technology to make a real impact in the digital and physical world.
-                </p>
-
-                <a href="#contact" class="connect-button">
-                    <i class="fas fa-envelope"></i> Let's Connect
-                </a>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- Tech Stack Section -->
-    <section id="tech-stack">
-        <h2>Tech Stack</h2>
-        <div class="tech-stack-container">
-            <!-- Programming Languages -->
-            <div class="tech-box">
-                <h3>Programming Languages</h3>
-                <ul>
-                    <li><img src="images/csharp.png" alt="C#" class="tech-logo"> C#</li>
-                    <li><img src="images/java.png" alt="Java" class="tech-logo"> Java</li>
-                    <li><img src="images/cpp.png" alt="C++" class="tech-logo"> C++</li>
-                    <li><img src="images/python.jpg" alt="Python" class="tech-logo"> Python</li>
-
-
-                </ul>
-            </div>
-
-            <!-- Database Skills -->
-            <div class="tech-box">
-                <h3>Databases</h3>
-                <ul>
-                    <li><img src="images/mysql.png" alt="MySQL" class="tech-logo"> MySQL</li>
-                    <li><img src="images/mongodb.png" alt="MongoDB" class="tech-logo"> MongoDB</li>
-                    <li><img src="images/sqlite.png" alt="SQLite" class="tech-logo"> SQLite</li>
-                    <li><img src="images/plsql.png" alt="PL/SQL" class="tech-logo"> PL/SQL</li>
-
-                </ul>
-            </div>
-
-            <!-- Backend Skills -->
-
-            <div class="tech-box">
-                <h3>Backend</h3>
-                <ul>
-                    <li><img src="images/dotnet.png" alt="ASP.NET" class="tech-logo"> ASP.NET</li>
-                    <li><img src="images/rest.png" alt="Rest" class="tech-logo"> Rest</li>
-                    <li><img src="images/selenium.png" alt="Selenium" class="tech-logo"> Selenium</li>
-                    <li><img src="images/nodejs.png" alt="Node JS" class="tech-logo"> Node JS</li>
-
-
-
-                </ul>
-            </div>
-
-            <!-- Cloud -->
-            <div class="tech-box">
-                <h3>Cloud</h3>
-                <ul>
-                    <li><img src="images/aws.png" alt="AWS" class="tech-logo"> AWS</li>
-                    <li><img src="images/gcp.png" alt="Google Cloud" class="tech-logo"> Google Cloud</li>
-                    <li><img src="images/Azure.png" alt="Azure" class="tech-logo"> Azure</li>
-                    <li><img src="images/firebase.png" alt="Firebase" class="tech-logo"> Firebase</li>
-
-                </ul>
-            </div>
-
-            <!-- Version Control -->
-            <div class="tech-box">
-                <h3>Version Control</h3>
-                <ul>
-
-                    <li><img src="images/github.png" alt="GitHub" class="tech-logo"> GitHub</li>
-                    <li><img src="images/gitlab.png" alt="GitLab" class="tech-logo"> GitLab</li>
-
-                </ul>
-            </div>
-
-
-
-            <!-- Front End -->
-            <div class="tech-box">
-                <h3>Front End</h3>
-                <ul>
-                    <li><img src="images/html.png" alt="HTML" class="tech-logo"> HTML</li>
-                    <li><img src="images/css.png" alt="CSS" class="tech-logo"> CSS</li>
-                    <li><img src="images/javascript.png" alt="JavaScript" class="tech-logo"> JavaScript</li>
-                    <li><img src="images/react.png" alt="React" class="tech-logo"> React</li>
-
-
-                </ul>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- Education Section -->
-    <!--<section id="education">
-        <h2>Education</h2>
-        <div class="education-grid">
-            <div class="education-card">
-                <h3>Bachelor of Computer Science</h3>
-                <p>XYZ University | 2020 - 2024</p>
-                <p>GPA: 3.8</p>
-                <ul>
-                    <li>Relevant Courses: Web Development, Data Structures, Algorithms</li>
-                    <li>Worked on various research projects in AI and Machine Learning.</li>
-                </ul>
-            </div>
-            <div class="education-card">
-                <h3>Web Development Bootcamp</h3>
-                <p>Code Academy | 2019</p>
-                <ul>
-                    <li>Completed a 12-week intensive program covering HTML, CSS, JavaScript.</li>
-                    <li>Gained hands-on experience with front-end and back-end frameworks.</li>
-                </ul>
-            </div>
-        </div>-->
-
-    <section id="education">
-        <h2>Education</h2>
-        <div class="education-container">
-            <!-- Use the same class as Tech Stack -->
-            <div class="edu-box">
-                <img src="images/sppu.png" class="edu-logo">
-                <h3>Savitribai Phule Pune University</h3>
-                <p>Pune, India | August 2014- May 2018</p>
-                <h4>Bachelor of Engineering, Computer Engineering</h4>
-                <ul>
-                    <li>Data Structures and Problem Solving</li>
-                    <li>Object Oriented and Multicore programming</li>
-                    <li>Theory of Computation</li>
-                    <li>Computer Networks</li>
-                    <li>Design and Analysis of Algorithms</li>
-                </ul>
-            </div>
-
-            <div class="edu-box">
-                <img src="images/bu.png" class="edu-logo">
-                <h3>Binghamton University, SUNY</h3>
-                <p>Binghamton, NY | August 2021- May 2023</p>
-                <h4>Master of Science, Computer Science</h4>
-                <ul>
-                    <li>Database Systems</li>
-                    <li>Cloud Computing</li>
-                    <li>Design Patterns</li>
-                    <li>Social Media Data Science</li>
-                    <li>Operating Systems</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-
-
-
-    <section id="experience">
-        <h2>Experience</h2>
-        <div class="tech-stack-container">
-            <!-- Reuse Tech Stack style -->
-            <div class="exp-box">
-                <img src="images/ctdi.png" class="edu-logo">
-                <h3>Software Engineer</h3>
-                <p>Communications Test Design Inc.| West Chester, PA</p>
-                <p>July 2023 - Present</p>
-
-                <ul>
-                    <li>Developed a high-performance cosmetic grading application for mobile platforms, utilizing Python, C#, SQL, and machine learning models. </li>
-                    <li>Achieved a 30% improvement in cosmetic grading accuracy and enhanced processing throughput by 5x compared to manual methods. </li>
-                    <li>Engineered functional testing software for routers, leveraging C#, .NET, SQL, and Selenium, which boosted test execution efficiency by 10x.</li>
-                    <li>Integrated Git workflows for automated software deployment and testing in both the applications.</li>
-                </ul>
-
-            </div>
-            <div class="exp-box">
-                <img src="images/sunyrf.jpg" class="edu-logo">
-                <h3>Research Assistant</h3>
-                <p>SUNY Research Foundation | Binghamton, NY </p>
-                <p>January 2022 - Oct 2022</p>
-                <ul>
-                    <li>Designed and implemented an optimized quotation generation system for a machine shop using JavaScript, HTML, and Python, with MS Excel for data management.</li>
-                    <li>Developed a machine learning model to analyze historical data, optimizing quote generation based on customer specifications.</li>
-                    <li>The system streamlined manual processes, minimized errors, and significantly improved the accuracy and consistency of quotations, resulting in enhanced operational efficiency.</li>
-
-                </ul>
-            </div>
-            <div class="exp-box">
-                <img src="images/yardi.jpg" class="edu-logo">
-                <h3>Software Engineer</h3>
-                <p>Yardi Systems | Pune, India</p>
-                <p>August 2018 - July 2021</p>
-                <ul>
-                    <li>Developed customized SQL packages and JavaScript solutions to address complex product issues, optimizing Yardi's MS SQL database for nearly 30,000 clients. </li>
-                    <li>Worked closely with account managers to improve data consistency, resulting in a 20% increase in data quality. </li>
-                    <li>Mentored 3 junior developers within the RentCafe team, significantly reducing their ramp-up time and enabling their swift integration into the team.</li>
-
-                </ul>
-            </div>
-        </div>
-    </section>
-
-
-
-    <section id="projects">
-        <h2>Projects</h2>
-        <div class="tech-stack-container">
-            <!-- Match Tech Stack -->
-            <div class="proj-box">
-                <h3>Game Trends - Analysis of sports insights using social media.</h3>
-                <img src="images/sports.jpg" class="proj-logo">
-                <a href="https://github.com/TejalRD/Analyzing-sports-insights-Results" target="_blank">
-                    <img src="images/link.png" class="proj-link">
-                </a>
-            </div>
-            <div class="proj-box">
-                <h3>Pictionary - Cloud Based shared gaming session.</h3>
-                <img src="images/cloudproj.jpg" class="proj-logo">
-                <a href="https://github.com/TejalRD/Shared-Pictionary-Session-Cloud" target="_blank">
-                    <img src="images/link.png" class="proj-link">
-                </a>
-            </div>
-            <div class="proj-box">
-                <h3>Backup System for student records.</h3>
-                <img src="images/observerdp.jpg" class="proj-logo">
-                <a href="https://github.com/TejalRD/ObserverPattern-StudentBackupSystem" target="_blank">
-                    <img src="images/link.png" class="proj-link">
-                </a>
-            </div>
-            <div class="proj-box">
-                <h3>Sentiment Prediction through data analysis.</h3>
-                <img src="images/sentimentanalysis.jpg" class="proj-logo">
-                <a href="https://ijsrd.com/Article.php?manuscript=IJSRDV5I110057" target="_blank">
-                    <img src="images/link.png" class="proj-link">
-                </a>
-            </div>
-            <div class="proj-box">
-                <h3>Depression prediction and monitoring.</h3>
-                <img src="images/depression.jpg" class="proj-logo">
-                <a href="https://www.ijraset.com/fileserve.php?FID=17562" target="_blank">
-                    <img src="images/link.png" class="proj-link">
-                </a>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- Contact Section -->
-    <!--<section id="contact">
-        <h2>Contact Me</h2>
-        <form action="mailto:dagatejal@gmail.com" method="post" enctype="text/plain">
-    <label for="name">Name:</label>
-    <input type="text" id="name" name="name" required>
-
-    <label for="email">Email:</label>
-    <input type="email" id="email" name="email" required>
-
-    <label for="message">Message:</label>
-    <textarea id="message" name="message" required></textarea>
-        <button type="submit">Send</button>-->
-    <!--<button type="button" id="sendButton">Send</button>-->
-    <!--</form>
-
-
-    </section>-->
-    <section id="contact">
-        <h2>Contact Me</h2>
-        <form action="mailto:dagatejal@gmail.com" method="post" enctype="text/plain">
-            <div class="input-container">
-                <i class="fas fa-user"></i>
-                <input type="text" id="name" name="name" placeholder="Your Name" required>
-            </div>
-
-            <div class="input-container">
-                <i class="fas fa-envelope"></i>
-                <input type="email" id="email" name="email" placeholder="Your Email" required>
-            </div>
-
-            <div class="input-container">
-                <i class="fas fa-comment"></i>
-                <textarea id="message" name="message" placeholder="Your Message" required></textarea>
-            </div>
-
-            <button type="submit" class="send-button">
-                <i class="fas fa-paper-plane"></i> Send Message
-            </button>
-        </form>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2024 Portfolio Website |Designed and developed by Tejal Daga | All rights reserved.</p>
-        <div class="social-links">
-            <a href="https://github.com/TejalRD" target="_blank"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/tejalrdaga/" target="_blank"><i class="fab fa-linkedin"></i></a>
-
-        </div>
-    </footer>
-
-    <script src="js/script.js"></script>
+  var copy=document.getElementById('copyBtn'), em=document.getElementById('email');
+  copy.addEventListener('click',function(){
+    var done=function(){copy.textContent='Copied';setTimeout(function(){copy.textContent='Copy email'},1800)};
+    var fallback=function(){var r=document.createRange();r.selectNodeContents(em);var s=getSelection();s.removeAllRanges();s.addRange(r);copy.textContent='Selected, press Ctrl+C'};
+    try{navigator.clipboard.writeText(em.textContent).then(done,fallback)}catch(e){fallback()}
+  });
+})();
+</script>
 </body>
-
 </html>
-
