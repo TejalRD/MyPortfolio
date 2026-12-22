@@ -222,6 +222,14 @@ section.block{padding-block:clamp(56px,8vw,96px)}
 .case:nth-child(2) .case-kind{color:var(--sky-ink)}
 .case h3{font-size:clamp(1.4rem,2.6vw,1.75rem);line-height:1.2}
 .case-sub{color:var(--muted)}
+.case-img{display:block;margin:calc(-1*clamp(20px,3vw,30px)) calc(-1*clamp(20px,3vw,30px)) 4px;aspect-ratio:2.7/1;overflow:hidden;border-radius:23px 23px 0 0;background:var(--line)}
+.case-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.case:hover .case-img img{transform:scale(1.04)}
+.case-img img[src*="firmware"]{object-position:50% 62%}
+.case-img img[src*="knight"]{object-position:50% 4%}
+@media (max-width:560px){.case-img{aspect-ratio:2.2/1}}
+.case .btn{margin-top:auto;align-self:flex-start}
+
 .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 0}
 .glance div{padding:12px;border-radius:14px;min-width:0}
 .glance div:nth-child(1){background:var(--lilac)} .glance div:nth-child(2){background:var(--sky)} .glance div:nth-child(3){background:var(--sage)}
@@ -764,25 +772,17 @@ dialog.gdlg iframe{width:100%;height:100%;border:0;display:block}
 
     <div class="cases">
       <article class="case">
+        <a class="case-img" href="https://medium.com/@dagatejal/the-firmware-upgrade-that-didnt-need-a-new-bench-ee9c6ee21509" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/story-firmware.jpg" alt="" loading="lazy" width="960" height="600"></a>
         <p class="case-kind">From my work · firmware tooling</p>
         <h3>The firmware upgrade that didn't need a new bench</h3>
         <p class="case-sub">4,000 devices needed new firmware before launch. Instead of building two new benches, I automated the upgrade over fiber on testers we already had.</p>
-        <dl class="glance">
-          <div><dt>10 at once</dt><dd>devices per run</dd></div>
-          <div><dt>2 weeks</dt><dd>to production software</dd></div>
-          <div><dt>$20K+</dt><dd>hardware avoided</dd></div>
-        </dl>
         <a class="btn solid" href="https://medium.com/@dagatejal/the-firmware-upgrade-that-didnt-need-a-new-bench-ee9c6ee21509" target="_blank" rel="noopener">Read on Medium ↗</a>
       </article>
       <article class="case">
+        <a class="case-img" href="https://medium.com/@dagatejal/knight-capital-2012-anatomy-of-a-release-control-failure-9115599fd19d" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/story-knight.jpg" alt="" loading="lazy" width="960" height="600"></a>
         <p class="case-kind">Industry review · release engineering</p>
         <h3>Knight Capital, 2012: anatomy of a release-control failure</h3>
         <p class="case-sub">One server out of eight missed a deployment, and $460M was gone in 45 minutes. What failed in the release process around the code.</p>
-        <dl class="glance">
-          <div><dt>$460M</dt><dd>lost</dd></div>
-          <div><dt>45 min</dt><dd>of runaway trading</dd></div>
-          <div><dt>97</dt><dd>warning emails unread</dd></div>
-        </dl>
         <a class="btn solid" href="https://medium.com/@dagatejal/knight-capital-2012-anatomy-of-a-release-control-failure-9115599fd19d" target="_blank" rel="noopener">Read on Medium ↗</a>
       </article>
     </div>
